@@ -70,7 +70,7 @@ Comprueba estas tres cosas:
 
 ![clonar-y-verificar](./assets/images/02-clonar-y-verificar.png)
 
-## 3. Elige una tarea y crea una rama
+## 3. Crea una rama
 
 Un **issue** describe el trabajo y cómo saber si quedó terminado. Un **pull request** o **PR** es la propuesta para integrar los cambios que hiciste.
 
