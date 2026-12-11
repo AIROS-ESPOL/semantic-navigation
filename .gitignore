@@ -1,0 +1,8 @@
+# Directorios generados por colcon
+/build/
+/install/
+/log/
+
+# Archivos generados por Python
+__pycache__/
+*.pyc
