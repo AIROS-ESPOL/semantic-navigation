@@ -99,21 +99,22 @@ git pull --ff-only
 
 `main` es la rama donde el equipo integra el trabajo revisado. `git pull --ff-only` actualiza tu copia de esa rama con los cambios publicados cuando Git puede avanzar directamente. Si Git indica que las ramas divergieron, consulta con el equipo antes de seguir y conserva tu copia local.
 
-Crea **una** de estas ramas. Aquí `12` y `27` son números de ejemplo:
+Crea una rama para el issue que creaste o que tengas asignado siguiendo la siguiente nomenclatura:
 
 ```bash
-# A. Si tu tarea es añadir el enlace al README
-git switch -c docs/12-enlace-guia
-```
+# nomenclatura
+git switch -c [prefijo]/[#issue]-[nombre-corto-descriptivo]
 
-```bash
-# B. Si tu tarea es incorporar un paquete de percepción
-git switch -c feat/27-percepcion-semantica
+#ejemplo para crear rama
+git switch -c docs/3-enlace-guia
+
+#ejemplo para cambiar a rama ya existente
+git swtich docs/3-enlace-guia
 ```
 
 Ejecuta `git status` otra vez. La primera línea debe mostrar la rama que acabas de crear. Haz tus ediciones cuando veas ese nombre.
 
-> **📸 Captura 04 pendiente · `04-crear-rama.png`.** Muestra `git switch main`, `git pull --ff-only`, el comando que crea la rama y el `git status` final. Resalta el nombre de la rama de trabajo.
+!["crear-rama"](./assets/images/04-crear-rama.png)
 
 ## 4A. Primera contribución sin ROS 2
 
