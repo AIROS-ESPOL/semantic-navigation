@@ -17,3 +17,7 @@ independiente dentro de `src/`.
 |---|---|---|
 
 Añadir una fila al incorporar el primer paquete de cada módulo.
+
+## Contribuir
+
+Sigue aqui la [guía de contribución](CONTRIBUTING.md) para preparar y revisar tus cambios.
