@@ -95,7 +95,7 @@ git switch main
 git pull --ff-only
 ```
 
-`main` es la rama donde el equipo integra el trabajo revisado. `git pull --ff-only` actualiza tu copia de esa rama con los cambios publicados cuando Git puede avanzar directamente. Si Git indica que las ramas divergieron, consulta con el equipo antes de seguir y conserva tu copia local.
+`main` es la rama donde se integra el trabajo revisado. `git pull --ff-only` actualiza tu copia de esa rama con los cambios publicados cuando Git puede avanzar directamente. Si Git indica que las ramas divergieron, consulta con el equipo antes de seguir y conserva tu copia local.
 
 Crea **una** de estas ramas. Aquí `12` y `27` son números de ejemplo:
 
