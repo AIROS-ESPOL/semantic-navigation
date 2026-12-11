@@ -6,6 +6,11 @@ Semantic navigation in ROS 2 using text prompts to locate objects and set naviga
 Este repositorio contiene el workspace de ROS 2 del proyecto de navegación semántica. Cada módulo se desarrolla como un paquete
 independiente dentro de `src/`.
 
+## Equipo de trabajo
+
+| Nombre | Correo espol |
+|---|---|
+
 ## Paquetes
 
 | Paquete | Responsabilidad | Responsable |

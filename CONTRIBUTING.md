@@ -45,7 +45,8 @@ Los comandos se ejecutan en una terminal Bash de Ubuntu.
    gh auth setup-git --hostname github.com
    ```
 
-> **📸 Captura 01 pendiente · `01-acceso-repositorio.png`.** En GitHub, abre la pestaña **Code** del repositorio. Muestra el nombre de la organización, el nombre del repositorio, el selector de rama `main` y el botón verde **Code**.
+![acceso-repositorio](./assets/images/01-acceso-repositorio.png)
+
 
 ## 2. Clona el repositorio
 
@@ -71,7 +72,7 @@ Comprueba estas tres cosas:
 
 `origin` es el nombre que Git asigna al remoto al clonar. Si ya tienes esta copia en tu computadora, entra en ella con `cd ~/AIROS/semantic-navigation` y sigue desde ahí.
 
-> **📸 Captura 02 pendiente · `02-clonar-y-verificar.png`.** En la terminal, muestra las salidas de `pwd`, `git remote -v` y `git status` inmediatamente después de clonar. Señala la ruta local y la URL de AIROS.
+![clonar-y-verificar](./assets/images/02-clonar-y-verificar.png)
 
 ## 3. Elige una tarea y crea una rama
 
@@ -79,14 +80,15 @@ Un **issue** describe el trabajo y cómo saber si quedó terminado. Un **pull re
 
 1. En el repositorio de GitHub, abre **Issues** y busca tu tarea. Si hace falta registrarla, pulsa **New issue**. Escribe un título, el cambio esperado y una forma de verificarlo.
 2. Abre el issue y toma nota de su número. Si te lo asignaron, puedes comprobarlo en **Assignees**.
-3. Elige uno de estos recorridos. Usa el número de tu issue en el nombre de la rama.
+3. La primera tarea que debes crear sera:
 
-| Recorrido | Ejemplo de tarea | Cómo se comprueba |
+| Tarea | Título| Cambio esperado y una forma de verificarlo |
 | --- | --- | --- |
-| **A. Documentación** | Agregar al README un enlace a la guía de contribución ya incorporada al repo. | En la vista previa del README, pulsar el enlace y llegar a esta guía. |
-| **B. ROS 2** | Incorporar o actualizar un paquete de percepción. | Compilar el paquete, arrancar el nodo y verificar su salida con una entrada conocida. |
+| **Actualizar datos de equipo** | Agregar al README datos de miembro de equipo. | En la vista previa del README visualizar datos de [nombre]. |
 
-> **📸 Captura 03 pendiente · `03-issue-y-criterio.png`.** Abre un issue real. Deja visibles su número, su título y el criterio que permitirá a otro integrante comprobar la entrega.
+En el ejemplo de la captura tengo un issue asignada que corresponde a agregar un enlace en el README.md hacia CONTRIBUTING.md
+
+![clonar-y-verificar](./assets/images/03-issue-y-criterio.png)
 
 Desde la raíz del repo, ejecuta `git status`. Si aparecen cambios de otra tarea, vuelve primero a esa tarea y guárdalos en su rama antes de continuar. Con el directorio limpio, actualiza `main`:
 
@@ -115,7 +117,7 @@ Ejecuta `git status` otra vez. La primera línea debe mostrar la rama que acabas
 
 ## 4A. Primera contribución sin ROS 2
 
-Supongamos que `CONTRIBUTING.md` ya está en la raíz del repositorio y que el README todavía carece del enlace. Si el enlace ya existe, toma otro issue pequeño de documentación y aplica los mismos pasos al archivo indicado en ese issue.
+Como primera contribucion agregaras tus datos a la lista de miembros del equipo de trabajo.
 
 1. Abre `README.md` en tu editor. Desde la terminal puedes usar `nano README.md`. En Nano, guarda con **Ctrl+O**, pulsa **Enter** y sal con **Ctrl+X**.
 2. Agrega estas líneas en una sección apropiada. Si ya existe una sección **Contribuir**, agrega solo el enlace dentro de ella.
