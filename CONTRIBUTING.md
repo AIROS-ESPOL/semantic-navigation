@@ -2,10 +2,6 @@
 
 Esta guía te lleva desde tu primera copia del repositorio hasta un cambio revisado en GitHub. 
 
-Si recién estás aprendiendo Git, empieza por el **ejemplo de documentación**: agregar al README un enlace a esta guía cuando haga falta. 
-
-Para contribuir con código de robótica, sigue también el **ejemplo de ROS 2**.
-
 **Repositorio del proyecto** · [AIROS-ESPOL/semantic-navigation](https://github.com/AIROS-ESPOL/semantic-navigation)
 
 ## 1. Prepara tu computadora y tu cuenta
@@ -330,35 +326,3 @@ git pull --ff-only
 
 > **📸 Captura 12 pendiente · `12-pr-integrado.png`.** Muestra el estado **Merged** en un PR real, su rama de destino y el cambio integrado en `main` si cabe en la toma.
 
-## 8. Qué hacer si te atoras
-
-| Mensaje o situación | Qué comprobar y cómo seguir |
-| --- | --- |
-| `fatal: not a git repository` | Ejecuta `pwd`. Entra con `cd ~/AIROS/semantic-navigation` y repite `git status`. |
-| GitHub pide contraseña o aparece `Authentication failed` | Verifica `gh auth status --hostname github.com`. Con la cuenta correcta activa, ejecuta `gh auth setup-git --hostname github.com` y repite el push. |
-| `Permission denied`, `403` o `Repository not found` | Comprueba la URL con `git remote -v` si ya clonaste. Abre el repo con esa misma cuenta en el navegador. Si la cuenta carece de acceso, pide al equipo que verifique tu invitación o permiso de escritura. |
-| `nothing to commit` | Ejecuta `git status`. Comprueba que guardaste el archivo en la copia correcta y que lo seleccionaste con `git add`. Con `git log -1 --oneline` puedes ver si el cambio ya quedó registrado. |
-| El PR muestra archivos ajenos a tu tarea | Revisa la rama **base**, la rama **compare** y el diff. Comprueba que creaste la rama desde `main` actualizada y consulta al equipo si hay commits de otro issue. |
-| GitHub marca un conflicto con `main` | Guarda tus cambios, confirma que estás en la rama del PR y sigue el procedimiento de abajo. |
-
-### Resolver un conflicto con `main`
-
-Un conflicto aparece cuando Git necesita que una persona decida cómo combinar cambios. Desde la rama de tu PR, con el directorio limpio:
-
-```bash
-git fetch origin
-git merge origin/main
-git status
-```
-
-Si `git status` lista archivos en conflicto, abre uno y busca las marcas `<<<<<<<`, `=======` y `>>>>>>>`. Revisa ambos cambios y deja el contenido final que debe conservarse. Elimina las marcas y guarda. Repite esto para cada archivo. Selecciónalos con `git add` indicando sus rutas. Comprueba con `git status` que los conflictos quedaron resueltos, ejecuta `git commit`, repite la prueba del cambio y publícalo con `git push`. Si necesitas volver al punto anterior al intento de merge para consultar con el equipo, usa `git merge --abort` mientras el merge siga en curso.
-
-## Cómo agregar las capturas a esta guía
-
-Guarda los PNG en `docs/img/contribuir/`, con el nombre indicado en cada bloque **📸 Captura pendiente**. Cuando tengas una imagen, reemplaza su bloque por un enlace relativo como este:
-
-```markdown
-![Repositorio de AIROS con la rama main y el botón Code](docs/img/contribuir/01-acceso-repositorio.png)
-```
-
-Escribe en el texto alternativo lo que muestra cada captura. Antes de subir las imágenes, recórtalas para dejar visible la parte necesaria y oculta correos, códigos de inicio de sesión y credenciales. Revisa las imágenes desde la vista previa del PR junto con el archivo Markdown.
