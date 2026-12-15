@@ -2,7 +2,7 @@
 
 Esta guía te acompañará desde la creación de tu primera copia local del repositorio hasta la integración de un cambio revisado en GitHub.
 
-También puedes seguir esta guía a través de la siguiente [playlist]().
+También puedes seguir esta guía a través de la siguiente [playlist](https://www.youtube.com/playlist?list=PLIdYtmtF5_Bo).
 
 **Repositorio del proyecto** · [AIROS-ESPOL/semantic-navigation](https://github.com/AIROS-ESPOL/semantic-navigation)
 
