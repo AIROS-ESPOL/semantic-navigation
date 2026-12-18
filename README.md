@@ -11,6 +11,7 @@ independiente dentro de `src/`.
 | Nombre | Correo espol |
 |---|---|
 |Juan Francisco Sanchez|juafrsan@espol.edu.ec|
+|Samuel Salazar Espinoza|sagasala@espol.edu.ec|
 
 ## Paquetes
 
