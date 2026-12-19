@@ -1,0 +1,32 @@
+<package format="3">
+  <name>carro_description</name>
+  <version>1.0.0</version>
+  <description>
+    <p>Carro Ackermann (SolidWorks -> SW2URDF) con camara RGB-D y lidar en Gazebo Harmonic + ROS 2 Jazzy. Modulo 1 del proyecto Camara inteligente de reconocimiento y localizacion 3D.</p>
+    <p>This package contains configuration data, 3D models and launch files
+for carro_description robot</p>
+  </description>
+  <author>Samuel Salazar</author>
+  <maintainer email="unknown@unknown.com">Samuel Salazar</maintainer>
+  <license>BSD</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>ros2launch</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>joint_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher_gui</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>teleop_twist_keyboard</exec_depend>
+  <exec_depend>rqt_image_view</exec_depend>
+  <test_depend>ament_lint_auto</test_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

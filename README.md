@@ -16,6 +16,7 @@ independiente dentro de `src/`.
 
 | Paquete | Responsabilidad | Responsable |
 |---|---|---|
+| `carro_description` | Módulo 1: carro Ackermann simulado en Gazebo Harmonic con cámara RGB-D y lidar | Samuel Salazar |
 
 Añadir una fila al incorporar el primer paquete de cada módulo.
 

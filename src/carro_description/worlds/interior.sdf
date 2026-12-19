@@ -1,0 +1,181 @@
+<?xml version="1.0"?>
+<!--
+  Mundo interior para el Módulo 1 (Gazebo Harmonic).
+  Cuarto de 8 x 6 m con paredes de 2.5 m y objetos estáticos con colores
+  distintos (ayuda al reconocimiento del Módulo 2):
+    mesa (madera), silla (azul), caja (cartón), pelota (roja),
+    botella (verde) y estante (gris).
+  El robot aparece en el origen (0, 0) mirando hacia +X.
+-->
+<sdf version="1.9">
+  <world name="interior">
+
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Sistemas básicos -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"/>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <!-- OBLIGATORIO: sin este plugin la cámara (y el lidar) no generan datos -->
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.8 0.8 0.8 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <!-- Luces -->
+    <light type="directional" name="sol">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <light type="point" name="lampara_techo">
+      <pose>0 0 2.3 0 0 0</pose>
+      <diffuse>0.7 0.7 0.7 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation><range>15</range><constant>0.5</constant><linear>0.05</linear><quadratic>0.01</quadratic></attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <!-- Piso -->
+    <model name="piso">
+      <static>true</static>
+      <link name="link">
+        <collision name="col">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material><ambient>0.75 0.72 0.68 1</ambient><diffuse>0.75 0.72 0.68 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Paredes: cuarto de 8 m (X) x 6 m (Y), alto 2.5 m, grosor 0.1 m -->
+    <model name="paredes">
+      <static>true</static>
+      <link name="link">
+        <collision name="norte_col"><pose>4.05 0 1.25 0 0 0</pose><geometry><box><size>0.1 6.2 2.5</size></box></geometry></collision>
+        <visual name="norte_vis"><pose>4.05 0 1.25 0 0 0</pose><geometry><box><size>0.1 6.2 2.5</size></box></geometry>
+          <material><ambient>0.92 0.92 0.88 1</ambient><diffuse>0.92 0.92 0.88 1</diffuse></material></visual>
+
+        <collision name="sur_col"><pose>-4.05 0 1.25 0 0 0</pose><geometry><box><size>0.1 6.2 2.5</size></box></geometry></collision>
+        <visual name="sur_vis"><pose>-4.05 0 1.25 0 0 0</pose><geometry><box><size>0.1 6.2 2.5</size></box></geometry>
+          <material><ambient>0.92 0.92 0.88 1</ambient><diffuse>0.92 0.92 0.88 1</diffuse></material></visual>
+
+        <collision name="este_col"><pose>0 -3.05 1.25 0 0 0</pose><geometry><box><size>8.2 0.1 2.5</size></box></geometry></collision>
+        <visual name="este_vis"><pose>0 -3.05 1.25 0 0 0</pose><geometry><box><size>8.2 0.1 2.5</size></box></geometry>
+          <material><ambient>0.85 0.88 0.92 1</ambient><diffuse>0.85 0.88 0.92 1</diffuse></material></visual>
+
+        <collision name="oeste_col"><pose>0 3.05 1.25 0 0 0</pose><geometry><box><size>8.2 0.1 2.5</size></box></geometry></collision>
+        <visual name="oeste_vis"><pose>0 3.05 1.25 0 0 0</pose><geometry><box><size>8.2 0.1 2.5</size></box></geometry>
+          <material><ambient>0.85 0.88 0.92 1</ambient><diffuse>0.85 0.88 0.92 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Mesa (madera) frente al robot -->
+    <model name="mesa">
+      <static>true</static>
+      <pose>2.5 0 0 0 0 0</pose>
+      <link name="link">
+        <collision name="tapa_col"><pose>0 0 0.73 0 0 0</pose><geometry><box><size>0.8 1.2 0.04</size></box></geometry></collision>
+        <visual name="tapa_vis"><pose>0 0 0.73 0 0 0</pose><geometry><box><size>0.8 1.2 0.04</size></box></geometry>
+          <material><ambient>0.55 0.35 0.18 1</ambient><diffuse>0.55 0.35 0.18 1</diffuse></material></visual>
+        <collision name="pata1_col"><pose>0.35 0.55 0.355 0 0 0</pose><geometry><box><size>0.05 0.05 0.71</size></box></geometry></collision>
+        <visual name="pata1_vis"><pose>0.35 0.55 0.355 0 0 0</pose><geometry><box><size>0.05 0.05 0.71</size></box></geometry>
+          <material><ambient>0.45 0.28 0.14 1</ambient><diffuse>0.45 0.28 0.14 1</diffuse></material></visual>
+        <collision name="pata2_col"><pose>0.35 -0.55 0.355 0 0 0</pose><geometry><box><size>0.05 0.05 0.71</size></box></geometry></collision>
+        <visual name="pata2_vis"><pose>0.35 -0.55 0.355 0 0 0</pose><geometry><box><size>0.05 0.05 0.71</size></box></geometry>
+          <material><ambient>0.45 0.28 0.14 1</ambient><diffuse>0.45 0.28 0.14 1</diffuse></material></visual>
+        <collision name="pata3_col"><pose>-0.35 0.55 0.355 0 0 0</pose><geometry><box><size>0.05 0.05 0.71</size></box></geometry></collision>
+        <visual name="pata3_vis"><pose>-0.35 0.55 0.355 0 0 0</pose><geometry><box><size>0.05 0.05 0.71</size></box></geometry>
+          <material><ambient>0.45 0.28 0.14 1</ambient><diffuse>0.45 0.28 0.14 1</diffuse></material></visual>
+        <collision name="pata4_col"><pose>-0.35 -0.55 0.355 0 0 0</pose><geometry><box><size>0.05 0.05 0.71</size></box></geometry></collision>
+        <visual name="pata4_vis"><pose>-0.35 -0.55 0.355 0 0 0</pose><geometry><box><size>0.05 0.05 0.71</size></box></geometry>
+          <material><ambient>0.45 0.28 0.14 1</ambient><diffuse>0.45 0.28 0.14 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Botella (verde) sobre la mesa -->
+    <model name="botella">
+      <static>true</static>
+      <pose>2.4 0.3 0.75 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><pose>0 0 0.12 0 0 0</pose><geometry><cylinder><radius>0.04</radius><length>0.24</length></cylinder></geometry></collision>
+        <visual name="vis"><pose>0 0 0.12 0 0 0</pose><geometry><cylinder><radius>0.04</radius><length>0.24</length></cylinder></geometry>
+          <material><ambient>0.1 0.6 0.2 1</ambient><diffuse>0.1 0.6 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Silla (azul) junto a la mesa -->
+    <model name="silla">
+      <static>true</static>
+      <pose>2.5 -1.1 0 0 0 1.5708</pose>
+      <link name="link">
+        <collision name="asiento_col"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.45 0.45 0.04</size></box></geometry></collision>
+        <visual name="asiento_vis"><pose>0 0 0.45 0 0 0</pose><geometry><box><size>0.45 0.45 0.04</size></box></geometry>
+          <material><ambient>0.15 0.3 0.75 1</ambient><diffuse>0.15 0.3 0.75 1</diffuse></material></visual>
+        <collision name="respaldo_col"><pose>-0.205 0 0.72 0 0 0</pose><geometry><box><size>0.04 0.45 0.5</size></box></geometry></collision>
+        <visual name="respaldo_vis"><pose>-0.205 0 0.72 0 0 0</pose><geometry><box><size>0.04 0.45 0.5</size></box></geometry>
+          <material><ambient>0.15 0.3 0.75 1</ambient><diffuse>0.15 0.3 0.75 1</diffuse></material></visual>
+        <collision name="pata1_col"><pose>0.2 0.2 0.215 0 0 0</pose><geometry><box><size>0.04 0.04 0.43</size></box></geometry></collision>
+        <visual name="pata1_vis"><pose>0.2 0.2 0.215 0 0 0</pose><geometry><box><size>0.04 0.04 0.43</size></box></geometry>
+          <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
+        <collision name="pata2_col"><pose>0.2 -0.2 0.215 0 0 0</pose><geometry><box><size>0.04 0.04 0.43</size></box></geometry></collision>
+        <visual name="pata2_vis"><pose>0.2 -0.2 0.215 0 0 0</pose><geometry><box><size>0.04 0.04 0.43</size></box></geometry>
+          <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
+        <collision name="pata3_col"><pose>-0.2 0.2 0.215 0 0 0</pose><geometry><box><size>0.04 0.04 0.43</size></box></geometry></collision>
+        <visual name="pata3_vis"><pose>-0.2 0.2 0.215 0 0 0</pose><geometry><box><size>0.04 0.04 0.43</size></box></geometry>
+          <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
+        <collision name="pata4_col"><pose>-0.2 -0.2 0.215 0 0 0</pose><geometry><box><size>0.04 0.04 0.43</size></box></geometry></collision>
+        <visual name="pata4_vis"><pose>-0.2 -0.2 0.215 0 0 0</pose><geometry><box><size>0.04 0.04 0.43</size></box></geometry>
+          <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Caja de cartón en el piso -->
+    <model name="caja">
+      <static>true</static>
+      <pose>1.6 1.2 0.2 0 0 0.4</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.4 0.4 0.4</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.4 0.4 0.4</size></box></geometry>
+          <material><ambient>0.76 0.6 0.4 1</ambient><diffuse>0.76 0.6 0.4 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Pelota roja en el piso -->
+    <model name="pelota">
+      <static>true</static>
+      <pose>1.5 -0.6 0.12 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><sphere><radius>0.12</radius></sphere></geometry></collision>
+        <visual name="vis"><geometry><sphere><radius>0.12</radius></sphere></geometry>
+          <material><ambient>0.85 0.1 0.1 1</ambient><diffuse>0.85 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Estante gris contra la pared oeste -->
+    <model name="estante">
+      <static>true</static>
+      <pose>-1.0 2.75 0 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><pose>0 0 0.9 0 0 0</pose><geometry><box><size>1.0 0.4 1.8</size></box></geometry></collision>
+        <visual name="vis"><pose>0 0 0.9 0 0 0</pose><geometry><box><size>1.0 0.4 1.8</size></box></geometry>
+          <material><ambient>0.5 0.5 0.52 1</ambient><diffuse>0.5 0.5 0.52 1</diffuse></material></visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
