@@ -1,0 +1,281 @@
+<?xml version="1.0"?>
+<!--
+  carro.urdf.xacro : modelo para simulación (Gazebo Harmonic).
+  Generado a partir de urdf/carro_description.urdf (exportado con SW2URDF desde SolidWorks).
+  Cambios respecto al exportado:
+    - Colisión de las 4 ruedas: cilindro r=0.06, largo=0.05 (en vez del STL) -> contacto estable.
+    - rueda_TI en gris como las demás (el exportador la dejó blanca).
+    - Marco óptico camera_link_optical (Z adelante, X derecha, Y abajo) para la cámara RGB-D.
+    - Incluye carro.gazebo.xacro: Ackermann, joint states, lidar y cámara RGB-D.
+-->
+<robot name="carro" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.0184381754752712 2.22044604925031E-16 0.00106898335765659" rpy="0 0 0" />
+      <mass value="3.85571112232201" />
+      <inertia ixx="0.0172040080920581" ixy="8.17379593151057E-17" ixz="6.66163137477737E-06" iyy="0.0433327486330826" iyz="-3.48804508536006E-19" izz="0.0593569994482965" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://carro_description/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://carro_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rueda_TI">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.556650948307939" />
+      <inertia ixx="0.000624782705001879" ixy="0" ixz="0" iyy="0.00101762751487545" iyz="0" izz="0.000624782705001879" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://carro_description/meshes/rueda_TI.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.05" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rueda_TI_joint" type="continuous">
+    <origin xyz="-0.15 0.16 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="rueda_TI" />
+    <axis xyz="0 1 0" />
+    <limit effort="10" velocity="20" />
+    <dynamics damping="0.01" />
+  </joint>
+  <link name="rueda_TD">
+    <inertial>
+      <origin xyz="1.11022302462516E-16 0 0" rpy="0 0 0" />
+      <mass value="0.556650948307939" />
+      <inertia ixx="0.000624782705001879" ixy="1.37161032273496E-18" ixz="6.23625250147268E-21" iyy="0.00101762751487545" iyz="-2.39789590846994E-35" izz="0.000624782705001879" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://carro_description/meshes/rueda_TD.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.05" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rueda_TD_joint" type="continuous">
+    <origin xyz="-0.15 -0.16 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="rueda_TD" />
+    <axis xyz="0 1 0" />
+    <limit effort="10" velocity="20" />
+    <dynamics damping="0.01" />
+  </joint>
+  <link name="direccion_I">
+    <inertial>
+      <origin xyz="-1.2928469106388E-07 0.0202338578338539 2.56901863671111E-07" rpy="0 0 0" />
+      <mass value="0.188678934455057" />
+      <inertia ixx="0.000133011840933225" ixy="6.26567330200008E-11" ixz="1.05538300264921E-10" iyy="1.80795795784094E-05" iyz="2.01397765495772E-10" izz="0.000122412488716425" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://carro_description/meshes/direccion_I.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.776470588235294 0.756862745098039 0.737254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://carro_description/meshes/direccion_I.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="direccion_I_joint" type="revolute">
+    <origin xyz="0.15 0.11 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="direccion_I" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.6" upper="0.6" effort="10" velocity="2" />
+  </joint>
+  <link name="rueda_DI">
+    <inertial>
+      <origin xyz="-1.11022302462516E-16 2.22044604925031E-16 -1.11022302462516E-16" rpy="0 0 0" />
+      <mass value="0.556650948307939" />
+      <inertia ixx="0.000624782705001879" ixy="1.25520716366524E-18" ixz="-6.60669155246102E-20" iyy="0.00101762751487545" iyz="2.58637067485677E-21" izz="0.000624782705001879" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://carro_description/meshes/rueda_DI.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.05" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rueda_DI_joint" type="continuous">
+    <origin xyz="0 0.05 0" rpy="0 0 0" />
+    <parent link="direccion_I" />
+    <child link="rueda_DI" />
+    <axis xyz="0 1 0" />
+    <limit effort="10" velocity="20" />
+    <dynamics damping="0.01" />
+  </joint>
+  <link name="direccion_D">
+    <inertial>
+      <origin xyz="-1.29284690952858E-07 -0.0202338578338543 -2.56901863560088E-07" rpy="0 0 0" />
+      <mass value="0.188678934455059" />
+      <inertia ixx="0.000133011840933226" ixy="-6.26567336208553E-11" ixz="-1.05538300341954E-10" iyy="1.80795795784096E-05" iyz="2.01397765721502E-10" izz="0.000122412488716426" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://carro_description/meshes/direccion_D.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.776470588235294 0.756862745098039 0.737254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://carro_description/meshes/direccion_D.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="direccion_D_joint" type="revolute">
+    <origin xyz="0.15 -0.11 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="direccion_D" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.6" upper="0.6" effort="10" velocity="2" />
+  </joint>
+  <link name="rueda_DD">
+    <inertial>
+      <origin xyz="-1.11022302462516E-16 4.44089209850063E-16 0" rpy="0 0 0" />
+      <mass value="0.556650948307939" />
+      <inertia ixx="0.000624782705001879" ixy="1.35866587112611E-18" ixz="2.63188191399061E-20" iyy="0.00101762751487545" iyz="-9.39544831195906E-21" izz="0.000624782705001879" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://carro_description/meshes/rueda_DD.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.05" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rueda_DD_joint" type="continuous">
+    <origin xyz="0 -0.05 0" rpy="0 0 0" />
+    <parent link="direccion_D" />
+    <child link="rueda_DD" />
+    <axis xyz="0 1 0" />
+    <limit effort="10" velocity="20" />
+    <dynamics damping="0.01" />
+  </joint>
+  <link name="lidar_link_1">
+    <inertial>
+      <origin xyz="0 2.22044604925031E-16 2.64083453982433E-06" rpy="0 0 0" />
+      <mass value="0.157016800826418" />
+      <inertia ixx="6.90219686966129E-05" ixy="4.81482486096809E-35" ixz="-2.12400971621128E-37" iyy="6.90219686966129E-05" iyz="2.32969795555274E-37" izz="9.6172790506181E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://carro_description/meshes/lidar_link_1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://carro_description/meshes/lidar_link_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <origin xyz="0 0 0.069997" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="lidar_link_1" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="camera_link">
+    <inertial>
+      <origin xyz="-0.0199155669487895 0 0" rpy="0 0 0" />
+      <mass value="0.0830205530633324" />
+      <inertia ixx="6.19700069132913E-05" ixy="9.43441772612142E-21" ixz="-4.78708749801389E-22" iyy="1.25184154692871E-05" iyz="-1.94524838199718E-21" izz="6.20904154692868E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://carro_description/meshes/camera_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://carro_description/meshes/camera_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <origin xyz="0.17 0 0.035" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="camera_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+
+  <!-- ===== Marco óptico de la cámara (convención REP-103 para cámaras) ===== -->
+  <link name="camera_link_optical"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_link_optical"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+
+  <!-- ===== Plugins y sensores de Gazebo ===== -->
+  <xacro:include filename="$(find carro_description)/urdf/carro.gazebo.xacro"/>
+
+</robot>
