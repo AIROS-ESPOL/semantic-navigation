@@ -11,7 +11,7 @@ independiente dentro de `src/`.
 | Nombre | Correo espol |
 |---|---|
 |Juan Francisco Sanchez|juafrsan@espol.edu.ec|
-
+| Juan Diego Santana | jdsantan@espol.edu.ec |
 ## Paquetes
 
 | Paquete | Responsabilidad | Responsable |
