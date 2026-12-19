@@ -16,6 +16,7 @@ independiente dentro de `src/`.
 
 | Paquete | Responsabilidad | Responsable |
 |---|---|---|
+| [mi_clipseg](src/mi_clipseg/) | Segmentación de imágenes RGB por texto con CLIPSeg | Juan Diego Santana |
 
 Añadir una fila al incorporar el primer paquete de cada módulo.
 
